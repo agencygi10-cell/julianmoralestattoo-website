@@ -1,107 +1,132 @@
 import Link from "next/link";
-import { Instagram } from "lucide-react";
-import Logo from "./Logo";
 import { ARTIST } from "@/lib/site";
 
-const NAV = [
-  { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Contact", href: "/contact" },
-];
-
+/**
+ * Shared footer — businessName + city/state, email/phone, IG, and Privacy +
+ * Terms links on EVERY page (A2P reviewers check this), plus the standing
+ * SMS disclosure line.
+ */
 export default function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="relative z-10 border-t border-brand-gold/15 bg-brand-ink/80 py-14 backdrop-blur-sm">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10">
-          <div className="md:col-span-5">
-            <Logo />
-            <p className="mt-5 max-w-sm text-sm text-white/60 leading-relaxed">
-              Black &amp; gray realism tattoo artist. Custom portraits,
-              religious imagery, and memorial pieces. By appointment only —
-              English &amp; Español.
+    <footer
+      className="relative z-10 border-t"
+      style={{ borderColor: "var(--hairline)" }}
+    >
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-5 py-12 sm:grid-cols-3 sm:px-8">
+        <div className="min-w-0">
+          <p className="font-display text-base font-semibold">
+            {ARTIST.name}
+          </p>
+          <p className="mt-2 text-xs" style={{ color: "var(--muted)" }}>
+            {ARTIST.tagline}
+          </p>
+          <div
+            className="mt-3 space-y-1 text-xs"
+            style={{ color: "var(--muted)" }}
+          >
+            <p>{ARTIST.location}</p>
+            <p>
+              <a
+                className="transition hover:underline"
+                href={`mailto:${ARTIST.email}`}
+              >
+                {ARTIST.email}
+              </a>
             </p>
-            <div className="mt-5 text-sm text-white/60">
-              <div className="text-white">{ARTIST.location}</div>
-            </div>
+            <p>
+              <a
+                className="transition hover:underline"
+                href={`tel:${ARTIST.phoneRaw}`}
+              >
+                {ARTIST.phone}
+              </a>
+            </p>
           </div>
+        </div>
 
-          <div className="md:col-span-3">
-            <div className="text-xs uppercase tracking-widest text-brand-gold mb-4">
-              Navigate
-            </div>
-            <ul className="space-y-2.5">
-              {NAV.map((l) => (
-                <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-white/60 transition-colors hover:text-brand-gold"
-                  >
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <nav className="text-sm">
+          <p
+            className="text-[10px] uppercase tracking-[0.24em]"
+            style={{ color: "var(--muted)" }}
+          >
+            Pages
+          </p>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link href="/" className="transition hover:opacity-70">
+                Home
+              </Link>
+            </li>
+            <li>
+              <Link href="/portfolio" className="transition hover:opacity-70">
+                Portfolio
+              </Link>
+            </li>
+            <li>
+              <Link href="/about" className="transition hover:opacity-70">
+                About
+              </Link>
+            </li>
+            <li>
+              <Link href="/contact" className="transition hover:opacity-70">
+                Contact
+              </Link>
+            </li>
+            <li>
+              <Link
+                href="/contact"
+                className="font-medium"
+                style={{ color: "var(--accent)" }}
+              >
+                Book a session →
+              </Link>
+            </li>
+          </ul>
+        </nav>
 
-          <div className="md:col-span-4">
-            <div className="text-xs uppercase tracking-widest text-brand-gold mb-4">
-              Contact
-            </div>
-            <ul className="space-y-2.5 text-sm text-white/60">
-              <li>
-                <a
-                  href={`mailto:${ARTIST.email}`}
-                  className="transition-colors hover:text-brand-gold break-all"
-                >
-                  {ARTIST.email}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={`tel:${ARTIST.phoneRaw}`}
-                  className="transition-colors hover:text-brand-gold"
-                >
-                  {ARTIST.phone}
-                </a>
-              </li>
-            </ul>
-
-            <div className="mt-6 flex items-center gap-3">
+        <div className="text-sm">
+          <p
+            className="text-[10px] uppercase tracking-[0.24em]"
+            style={{ color: "var(--muted)" }}
+          >
+            Legal &amp; social
+          </p>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <Link href="/privacy" className="transition hover:opacity-70">
+                Privacy Policy
+              </Link>
+            </li>
+            <li>
+              <Link href="/terms" className="transition hover:opacity-70">
+                Terms &amp; Conditions
+              </Link>
+            </li>
+            <li>
               <a
                 href={ARTIST.social.instagram}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-brand-gold/30 bg-brand-gold/5 text-brand-gold transition-all hover:border-brand-gold hover:bg-brand-gold/10"
+                className="transition hover:opacity-70"
               >
-                <Instagram size={18} />
+                Instagram ↗
               </a>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-brand-gold/10 pt-6 sm:flex-row">
-          <p className="text-xs text-white/40">
-            © {year} {ARTIST.legalName}. All rights reserved.
+            </li>
+          </ul>
+          <p
+            className="mt-4 max-w-xs text-[11px] leading-relaxed"
+            style={{ color: "var(--muted)" }}
+          >
+            SMS: message frequency varies, message &amp; data rates may apply.
+            Reply STOP to unsubscribe, HELP for help.
           </p>
-          <div className="flex items-center gap-5 text-xs">
-            <Link
-              href="/privacy"
-              className="text-white/60 transition-colors hover:text-brand-gold"
-            >
-              Privacy Policy
-            </Link>
-            <Link
-              href="/terms"
-              className="text-white/60 transition-colors hover:text-brand-gold"
-            >
-              Terms of Service
-            </Link>
-          </div>
         </div>
+      </div>
+      <div
+        className="border-t py-5 text-center text-[11px]"
+        style={{ borderColor: "var(--hairline)", color: "var(--muted)" }}
+      >
+        © {new Date().getFullYear()} {ARTIST.legalName}. All rights reserved.
       </div>
     </footer>
   );

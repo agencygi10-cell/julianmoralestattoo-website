@@ -20,6 +20,7 @@ import {
   DollarSign,
 } from "lucide-react";
 import { ARTIST, MAILTO_LINK } from "@/lib/site";
+import { useReferenceUploads, MAX_REFS } from "@/lib/useReferenceUploads";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Types
@@ -92,6 +93,10 @@ export default function Contact() {
     },
   });
 
+  // Reference images. Until 2026-11-10 the field below was a dummy input and
+  // every picked file was discarded in the browser; see ReferenceImagesField.
+  const refs = useReferenceUploads();
+
   // Validate just the current step's fields before advancing
   const nextStep = async () => {
     let fields: (keyof FormValues)[] = [];
@@ -106,11 +111,17 @@ export default function Contact() {
 
   const onSubmit: SubmitHandler<FormValues> = async (data) => {
     setServerError(null);
+    // Sending now would leave the half-uploaded references behind and the
+    // lead would look complete. Wait for them instead.
+    if (refs.isUploading) {
+      setServerError("Your reference images are still uploading — one moment.");
+      return;
+    }
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ ...data, referenceImageUrls: refs.urls }),
       });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
@@ -128,14 +139,14 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-24 overflow-hidden">
-      {/* Wine glow */}
+    <section className="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
+      {/* Subtle brass accent glow — editorial, not a neon haze. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 h-[36rem] w-[36rem] rounded-full opacity-50"
+        className="pointer-events-none absolute -top-40 right-0 h-[32rem] w-[32rem] rounded-full opacity-25 blur-3xl"
         style={{
           background:
-            "radial-gradient(circle, rgba(201, 169, 97, 0.40) 0%, transparent 70%)",
+            "radial-gradient(circle, rgba(184, 134, 58, 0.35) 0%, transparent 70%)",
         }}
       />
 
@@ -368,7 +379,7 @@ export default function Contact() {
                         subtitle="The more details you share, the better the sketch."
                       />
 
-                      <ReferenceImagesField />
+                      <ReferenceImagesField refs={refs} />
 
                       <Field
                         label="Design description"
@@ -728,12 +739,21 @@ function WizardNav({
   );
 }
 
-function ReferenceImagesField() {
-  // Visual-only file input. Real upload will be wired when we connect a
-  // backend (GHL form / Vercel function / S3). Keeping it native for UX parity
-  // with the brief while we do not yet have a destination for the file bytes.
+function ReferenceImagesField({
+  refs,
+}: {
+  refs: ReturnType<typeof useReferenceUploads>;
+}) {
+  // Until 2026-11-10 this was a dummy input: it rendered, accepted files and
+  // threw the bytes away. Clients believed they had sent references and Julian
+  // received leads with nothing attached. It now uploads each file straight to
+  // Vercel Blob on pick, and the per-file status below is what stops anyone
+  // believing they sent a photo that never left their phone.
+  const { images, pick, remove } = refs;
+  const full = images.length >= MAX_REFS;
+
   return (
-    <label className="block">
+    <div className="block">
       <div className="mb-2 flex items-center gap-2 text-sm font-medium text-white">
         <span className="text-brand-gold-light">
           <Camera size={14} />
@@ -741,18 +761,63 @@ function ReferenceImagesField() {
         Reference images
         <span className="ml-auto text-[11px] text-white/40">Optional</span>
       </div>
-      <div className="relative">
+
+      <label className="relative block">
         <input
           type="file"
           accept="image/*"
           multiple
-          className="block w-full text-sm text-white/65 file:mr-4 file:rounded-md file:border file:border-brand-gold/30 file:bg-brand-gold/15 file:px-3.5 file:py-2 file:text-[11px] file:font-semibold file:uppercase file:tracking-widest file:text-brand-gold-light hover:file:bg-brand-gold/25 cursor-pointer rounded-lg border border-brand-gold/22 bg-brand-deep/70 px-3 py-2.5"
+          disabled={full}
+          onChange={(e) => {
+            pick(e.target.files);
+            e.currentTarget.value = "";
+          }}
+          className="block w-full cursor-pointer rounded-lg border border-brand-gold/22 bg-brand-deep/70 px-3 py-2.5 text-sm text-white/65 file:mr-4 file:rounded-md file:border file:border-brand-gold/30 file:bg-brand-gold/15 file:px-3.5 file:py-2 file:text-[11px] file:font-semibold file:uppercase file:tracking-widest file:text-brand-gold-light hover:file:bg-brand-gold/25 disabled:cursor-not-allowed disabled:opacity-50"
         />
-      </div>
+      </label>
+
+      {images.length > 0 && (
+        <ul className="mt-2 space-y-1.5">
+          {images.map((img) => (
+            <li
+              key={img.id}
+              className="flex items-center gap-2 rounded-md border border-brand-gold/15 bg-brand-deep/50 px-2.5 py-1.5 text-[11px]"
+            >
+              <span
+                className={
+                  img.status === "error"
+                    ? "text-red-300"
+                    : img.status === "done"
+                      ? "text-brand-gold-light"
+                      : "text-white/50"
+                }
+              >
+                {img.status === "uploading"
+                  ? "Uploading…"
+                  : img.status === "error"
+                    ? "Failed"
+                    : "Attached"}
+              </span>
+              <span className="truncate text-white/70">{img.name}</span>
+              <button
+                type="button"
+                onClick={() => remove(img.id)}
+                className="ml-auto shrink-0 text-white/40 hover:text-white"
+                aria-label={`Remove ${img.name}`}
+              >
+                ✕
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <p className="mt-1.5 text-[11px] text-white/40">
-        JPG, PNG up to ~10MB each. Multiple files allowed.
+        {full
+          ? `Maximum ${MAX_REFS} images.`
+          : `JPG, PNG or HEIC up to 15MB each. Up to ${MAX_REFS} images.`}
       </p>
-    </label>
+    </div>
   );
 }
 

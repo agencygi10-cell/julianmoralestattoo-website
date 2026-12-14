@@ -1,113 +1,54 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import Logo from "./Logo";
+import { ARTIST } from "@/lib/site";
 
-const NAV_LINKS = [
-  { label: "About", href: "/about" },
-  { label: "Portfolio", href: "/portfolio" },
-  { label: "Contact", href: "/contact" },
+/**
+ * Minimal editorial nav — wordmark + three items + outlined CTA. Mirrors the
+ * "classic" dress of ezequielhernandezart.com but in Julian's own tokens.
+ * Transparent over the hero, with a hairline bottom border.
+ */
+const items: { key: string; label: string; href: string }[] = [
+  { key: "home", label: "Home", href: "/" },
+  { key: "portfolio", label: "Portfolio", href: "/portfolio" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "contact", label: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
-    onScroll();
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
-
-  const headerBg = scrolled
-    ? "bg-brand-black/85 backdrop-blur-md border-b border-brand-gold/15"
-    : "bg-gradient-to-b from-black/70 via-black/40 to-transparent border-b border-transparent";
-
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerBg}`}
+      className="relative z-20 border-b"
+      style={{ borderColor: "var(--hairline)" }}
     >
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-        <Link href="/" aria-label="Julian Morales — Home">
-          <Logo />
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        {/* A2P: the wordmark stays as real text. */}
+        <Link href="/" className="min-w-0">
+          <span className="font-display text-base font-medium tracking-tight">
+            {ARTIST.name}
+          </span>
         </Link>
 
-        <div className="hidden md:flex items-center gap-8">
-          {NAV_LINKS.map((l) => (
+        <div className="flex items-center gap-5">
+          {items.map((it) => (
             <Link
-              key={l.href}
-              href={l.href}
-              className={`relative text-sm transition-colors ${
-                isActive(l.href)
-                  ? "text-brand-gold"
-                  : "text-white/80 hover:text-brand-gold"
-              }`}
+              key={it.key}
+              href={it.href}
+              className="hidden text-xs uppercase tracking-[0.2em] opacity-70 transition hover:opacity-100 sm:inline-block"
             >
-              {l.label}
-              {isActive(l.href) && (
-                <span
-                  aria-hidden
-                  className="absolute -bottom-1.5 left-0 right-0 mx-auto h-px w-6 bg-gradient-to-r from-transparent via-brand-gold to-transparent"
-                />
-              )}
+              {it.label}
             </Link>
           ))}
           <Link
             href="/contact"
-            className="btn-gold rounded-full px-5 py-2 text-sm font-semibold"
+            className="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] transition hover:brightness-125"
+            style={{
+              borderColor: "var(--accent)",
+              color: "var(--accent)",
+            }}
           >
-            Book a Consultation
+            Book
           </Link>
         </div>
-
-        <button
-          type="button"
-          aria-label="Open menu"
-          aria-expanded={open}
-          className="md:hidden text-white"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
       </nav>
-
-      {open && (
-        <div className="md:hidden border-t border-brand-gold/15 bg-brand-black/95 backdrop-blur-md">
-          <div className="flex flex-col gap-1 px-4 pb-4 pt-2">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className={`rounded-lg px-3 py-3 text-sm transition-colors ${
-                  isActive(l.href)
-                    ? "bg-brand-gold/10 text-brand-gold"
-                    : "text-white/80 hover:bg-brand-gold/10 hover:text-brand-gold"
-                }`}
-              >
-                {l.label}
-              </Link>
-            ))}
-            <Link
-              href="/contact"
-              className="btn-gold mt-2 rounded-full px-5 py-3 text-center text-sm font-semibold"
-            >
-              Book a Consultation
-            </Link>
-          </div>
-        </div>
-      )}
     </header>
   );
 }

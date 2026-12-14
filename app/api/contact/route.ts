@@ -19,6 +19,9 @@ type Body = {
   email?: string;
   smsServiceConsent?: boolean;
   smsMarketingConsent?: boolean;
+  // Public Blob URLs of reference images, uploaded straight from the
+  // browser before this request (see app/api/upload/route.ts).
+  referenceImageUrls?: string[];
 };
 
 const COLOR_LABELS: Record<string, string> = {
@@ -57,6 +60,7 @@ export async function POST(req: Request) {
     email,
     smsServiceConsent,
     smsMarketingConsent,
+    referenceImageUrls,
   } = body;
 
   // Required fields (no `color` — Julian works exclusively in black & grey)
@@ -88,6 +92,12 @@ export async function POST(req: Request) {
   // don't auto-map nested custom fields, so we also send this ready-to-read
   // `summary` (and `summaryHtml` for the email) at the TOP LEVEL. In the GHL
   // workflow, map {{inboundWebhookRequest.summary}} into an "Add Note" action.
+  // Only keep well-formed http(s) links — this text is pasted into an email
+  // and a GHL note, so nothing unvalidated should reach either.
+  const referenceImages = (Array.isArray(referenceImageUrls) ? referenceImageUrls : [])
+    .filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u))
+    .slice(0, 6);
+
   const summaryLines = [
     `New tattoo request — julianmoralestattoo.com`,
     ``,
@@ -102,10 +112,23 @@ export async function POST(req: Request) {
     ``,
     `Contact: ${fullName} · ${phone} · ${email}`,
     `SMS consent — transactional: ${smsServiceConsent ? "YES" : "no"} · promotional: ${smsMarketingConsent ? "YES" : "no"}`,
+    `Reference images: ${referenceImages.length || "none"}`,
+    ...(referenceImages.length ? [referenceImages.join("\n")] : []),
     `Submitted: ${nowIso}`,
   ].filter((line) => line !== null);
   const summary = summaryLines.join("\n");
-  const summaryHtml = summary.replace(/\n/g, "<br>");
+  // The notification email renders summaryHtml, so inline the references as
+  // thumbnails: Julian sees the idea without opening six tabs. The plain
+  // links stay in the text above for anyone reading the text-only copy.
+  const imagesHtml = referenceImages.length
+    ? `<br><br>${referenceImages
+        .map(
+          (u) =>
+            `<a href="${u}"><img src="${u}" alt="Reference image" style="max-width:220px;height:auto;margin:0 8px 8px 0;border-radius:6px"></a>`
+        )
+        .join("")}`
+    : "";
+  const summaryHtml = summary.replace(/\n/g, "<br>") + imagesHtml;
 
   // Segmentation tags for GHL (internal — never shown on the public site).
   const colorTag = color === "color" ? "color-tattoo" : "bw-tattoo";
@@ -120,6 +143,7 @@ export async function POST(req: Request) {
       : "tattoo-appointment-request",
     ...(budget ? [`budget-${budget === "5000+" ? "5000-plus" : budget}`] : []),
     ...(smsMarketingConsent ? ["promo-sms-opt-in"] : []),
+    ...(referenceImages.length ? ["has-reference-images"] : []),
   ];
   const tagsCsv = tags.join(", ");
 
@@ -136,6 +160,9 @@ export async function POST(req: Request) {
           message: description,
           summary,
           summaryHtml,
+          // Newline-separated public links, for mapping into a GHL field.
+          referenceImages: referenceImages.join("\n"),
+          referenceImageCount: String(referenceImages.length),
           tags,
           tagsCsv,
           source: "julianmoralestattoo.com",

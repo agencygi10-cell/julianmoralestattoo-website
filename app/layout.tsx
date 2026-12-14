@@ -1,31 +1,34 @@
 import type { Metadata } from "next";
-import { Inter, Cinzel } from "next/font/google";
+import { Fraunces, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import BackgroundFX from "@/components/BackgroundFX";
 
-const inter = Inter({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
   display: "swap",
 });
 
-const cinzel = Cinzel({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-cinzel",
+  weight: ["400", "500", "600"],
+  variable: "--font-body",
   display: "swap",
-  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Julian Morales — Black & Gray Realism Tattoo Artist · San José, CA",
+  title:
+    "Julian Morales — Black & Gray Realism Tattoo Artist · San José, CA",
   description:
     "Custom black & gray realism tattoos by Julian Morales — portraits, religious imagery, and memorial pieces. Based in San José, California. Bilingual EN/ES. By appointment only.",
   keywords: [
     "tattoo artist San Jose",
     "black and gray realism",
     "portrait tattoo",
+    "religious tattoo",
     "memorial tattoo",
     "Bay Area tattoo artist",
     "Julian Morales tattoo",
@@ -46,11 +49,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${cinzel.variable}`}>
-      <body>
-        <BackgroundFX />
+    <html lang="en">
+      <body
+        className={`${fraunces.variable} ${instrument.variable} font-body grain`}
+      >
         <Navbar />
-        <div className="relative z-10">{children}</div>
+        {children}
         <Footer />
       </body>
     </html>
