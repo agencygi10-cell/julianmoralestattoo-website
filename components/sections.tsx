@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ARTIST } from "@/lib/site";
+import PortfolioGrid from "@/components/PortfolioGrid";
 
 /*
  * Shared home/about section blocks — editorial dress, tokens driven by
@@ -49,17 +50,8 @@ export function PortfolioSection() {
           </Link>
         </div>
 
-        <div className="work-grid mt-10">
-          {HOME_PORTFOLIO.map((src, i) => (
-            <div key={src} className="work-item">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={src}
-                alt={`${ARTIST.name} tattoo work ${i + 1}`}
-                loading={i === 0 ? "eager" : "lazy"}
-              />
-            </div>
-          ))}
+        <div className="mt-10">
+          <PortfolioGrid images={HOME_PORTFOLIO} />
         </div>
 
         <p className="mt-6 text-sm" style={{ color: "var(--muted)" }}>

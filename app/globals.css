@@ -344,6 +344,12 @@ details.faq[open] > summary .faq-icon {
   overflow: hidden;
   border-radius: 0.75rem;
   background: var(--card);
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .work-item img {
   width: 100%;
@@ -354,6 +360,103 @@ details.faq[open] > summary .faq-icon {
 }
 .work-item:hover img {
   transform: scale(1.04);
+}
+.work-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ── Lightbox (portfolio image viewer) ─────────────────────────────── */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 9, 8, 0.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 4vw, 3rem);
+  animation: lightbox-in 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes lightbox-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.lightbox__stage {
+  position: relative;
+  max-width: min(92vw, 1200px);
+  max-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lightbox__stage img {
+  max-width: 100%;
+  max-height: 88vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.5rem;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.6);
+}
+.lightbox__close,
+.lightbox__arrow {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #fff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.lightbox__close:hover,
+.lightbox__arrow:hover {
+  background: rgba(184, 134, 58, 0.22);
+  border-color: var(--accent);
+}
+.lightbox__close {
+  top: clamp(0.75rem, 2.5vw, 1.5rem);
+  right: clamp(0.75rem, 2.5vw, 1.5rem);
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+.lightbox__arrow {
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3rem;
+  height: 3rem;
+  font-size: 2.1rem;
+  line-height: 1;
+  padding-bottom: 0.18rem; /* optical center for ‹ › glyphs */
+}
+.lightbox__arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+}
+.lightbox__arrow--left { left: clamp(0.5rem, 2vw, 1.5rem); }
+.lightbox__arrow--right { right: clamp(0.5rem, 2vw, 1.5rem); }
+.lightbox__counter {
+  position: absolute;
+  bottom: clamp(1rem, 3vw, 1.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+@media (max-width: 640px) {
+  .lightbox__arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+    font-size: 1.75rem;
+  }
 }
 
 /* ── Ruled index (replaces uniform card rows) ────────────────────────── */

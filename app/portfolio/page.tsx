@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ARTIST } from "@/lib/site";
+import PortfolioGrid from "@/components/PortfolioGrid";
 
 export const metadata: Metadata = {
   title: "Portfolio — Julian Morales",
@@ -63,18 +64,7 @@ export default function PortfolioPage() {
 
       <section className="px-5 pb-20 sm:px-8 sm:pb-24">
         <div className="mx-auto max-w-6xl">
-          <div className="work-grid">
-            {PORTFOLIO.map((src, i) => (
-              <div key={src} className="work-item">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={src}
-                  alt={`${ARTIST.name} tattoo work ${i + 1}`}
-                  loading={i === 0 ? "eager" : "lazy"}
-                />
-              </div>
-            ))}
-          </div>
+          <PortfolioGrid images={PORTFOLIO} />
         </div>
       </section>
 
