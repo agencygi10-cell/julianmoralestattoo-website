@@ -1,8 +1,10 @@
 import HomeHero from "@/components/home/Hero";
 import ProofStrip from "@/components/home/ProofStrip";
+import type { Metadata } from "next";
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", title: "Julian Morales — Black & Gray Tattoo Artist in San Jose", description: "Custom black and gray realism, portrait and memorial tattoos in San Jose, California. Book a consultation with Julian Morales.", images: ["/about/julian-portrait.webp"] } };
+import StudioLocation from "@/components/StudioLocation";
 import {
   PortfolioSection,
-  FaqSection,
   CtaBanner,
 } from "@/components/sections";
 
@@ -21,10 +23,7 @@ export default function HomePage() {
       <div className="relative z-10">
         <PortfolioSection />
 
-        <div className="paper-block">
-          <FaqSection />
-        </div>
-
+        <StudioLocation />
         <CtaBanner />
       </div>
     </div>

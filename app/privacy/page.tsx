@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ARTIST, FULL_ADDRESS } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/privacy" },
   title: "Privacy Policy — Julian Morales Tattoo",
   description:
     "Privacy Policy for Julian Morales Tattoo — how we collect, use, and protect your personal and SMS information.",
@@ -190,7 +191,7 @@ export default function PrivacyPage() {
       <style>{`
         .legal-h3 {
           margin-top: 1.5rem;
-          font-family: var(--font-cinzel);
+          font-family: var(--font-display), Georgia, serif;
           font-size: 1.05rem;
           font-weight: 600;
           color: #ffffff;

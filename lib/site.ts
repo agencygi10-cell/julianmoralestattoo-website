@@ -6,7 +6,7 @@
  * assigned *.vercel.app domain). The Privacy Policy and Terms reference
  * this URL.
  */
-export const SITE_URL = "https://julianmoralestattoo-website.vercel.app";
+export const SITE_URL = "https://julianmoralestattoo.com";
 
 export const ARTIST = {
   name: "Julian Morales",

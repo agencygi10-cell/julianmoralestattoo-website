@@ -34,7 +34,6 @@ const ITEMS: Item[] = [
   { src: "/portfolio/tattoo-12.jpg",  w: 1350, h: 1800, alt: "Aztec warrior with jaguar helmet — full sleeve" },
   { src: "/portfolio/tattoo-16.jpg",  w: 1383, h: 1800, alt: "Virgin Mary praying — black & gray realism" },
   { src: "/portfolio/tattoo-04.jpg",  w: 1080, h: 1440, alt: "Virgin of Guadalupe with detailed veil — black & gray realism" },
-  { src: "/portfolio/tattoo-13.jpg",  w: 1350, h: 1800, alt: "Knight helmet and roses sleeve — front view" },
   { src: "/portfolio/tattoo-17.jpg",  w: 1350, h: 1800, alt: "Roman numeral clock with baroque scrollwork — black & gray" },
   { src: "/portfolio/tattoo-05.jpg",  w: 1080, h: 1440, alt: "Skull with hourglass — black & gray realism" },
   { src: "/portfolio/tattoo-06.jpeg", w: 384,  h: 699,  alt: "Anubis with pyramid and ankh — Egyptian piece" },

@@ -19,8 +19,9 @@ import {
   CalendarCheck,
   DollarSign,
 } from "lucide-react";
-import { ARTIST, MAILTO_LINK } from "@/lib/site";
+import { ARTIST, FULL_ADDRESS, MAILTO_LINK } from "@/lib/site";
 import { useReferenceUploads, MAX_REFS } from "@/lib/useReferenceUploads";
+import StudioLocation from "@/components/StudioLocation";
 
 // ─────────────────────────────────────────────────────────────────────────
 // Types
@@ -117,6 +118,10 @@ export default function Contact() {
       setServerError("Your reference images are still uploading — one moment.");
       return;
     }
+    if (refs.hasErrors) {
+      setServerError("A reference photo could not upload. Go back to Tattoo details and remove it or choose it again.");
+      return;
+    }
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -129,6 +134,7 @@ export default function Contact() {
         return;
       }
       setSubmitted(true);
+      refs.reset();
       reset();
       setStep(1);
     } catch {
@@ -139,7 +145,7 @@ export default function Contact() {
   };
 
   return (
-    <section className="relative pt-24 pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
+    <section className="relative pt-12 pb-16 sm:pt-20 sm:pb-20 lg:pt-28 lg:pb-24 overflow-hidden">
       {/* Subtle brass accent glow — editorial, not a neon haze. */}
       <div
         aria-hidden
@@ -151,45 +157,14 @@ export default function Contact() {
       />
 
       <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="max-w-3xl mb-12 text-center sm:text-left"
-        >
+        <div className="max-w-3xl mb-9 sm:mb-12 text-left">
           <div className="eyebrow mb-4">Contact · Bookings Open</div>
-          <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl font-bold leading-[1.02] text-white">
+          <h1 className="font-display text-[clamp(2rem,10vw,2.7rem)] sm:text-6xl lg:text-7xl font-medium leading-[1.06] text-white">
             Book a <span className="text-gold-gradient">Session</span>
           </h1>
+        </div>
 
-          {/* Gold diamond divider */}
-          <div
-            aria-hidden
-            className="mt-6 flex items-center justify-center sm:justify-start gap-3"
-          >
-            <span className="h-px w-12 bg-gradient-to-r from-transparent via-brand-gold to-brand-gold" />
-            <span
-              className="h-2.5 w-2.5 rotate-45"
-              style={{
-                background:
-                  "linear-gradient(135deg, #E8C97A 0%, #C9A961 50%, #A88B2C 100%)",
-                boxShadow: "0 0 14px rgba(201, 169, 97, 0.55)",
-              }}
-            />
-            <span className="h-px w-12 bg-gradient-to-l from-transparent via-brand-gold to-brand-gold" />
-          </div>
-
-          <p className="mt-6 max-w-2xl mx-auto sm:mx-0 text-base sm:text-lg italic leading-relaxed text-white/80">
-            Free consultation. Custom design. A premium experience from sketch
-            to skin.
-          </p>
-          <p className="mt-4 max-w-2xl mx-auto sm:mx-0 text-sm sm:text-base leading-relaxed text-white/55">
-            Three quick steps — I respond personally within 48 hours, in
-            English or Spanish.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
           {/* Left on desktop, second on mobile — contact methods */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
@@ -230,10 +205,10 @@ export default function Contact() {
                 </div>
                 <div>
                   <div className="text-xs uppercase tracking-widest text-white/45">
-                    Based in
+                    Studio address
                   </div>
                   <div className="mt-1 text-sm text-white">
-                    {ARTIST.location}
+                    <a href="#studio-location" className="underline underline-offset-4">{FULL_ADDRESS}</a>
                   </div>
                   <div className="text-xs text-white/55 mt-0.5">
                     By appointment only
@@ -242,31 +217,18 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-brand-gold/15 bg-brand-deep/60 p-5 text-xs leading-relaxed text-white/55 backdrop-blur-sm">
-              <div className="text-brand-gold-light uppercase tracking-widest mb-2 text-[10px]">
-                Good to know
-              </div>
-              No walk-ins · 18+ with valid ID · English &amp; Spanish · 48h
-              response · Deposit required to book · Pricing varies by size,
-              placement and design
-            </div>
+            <StudioLocation compact />
           </motion.div>
 
           {/* Right on desktop, first on mobile — 3-step wizard */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-7 order-1 lg:order-2"
-          >
+          <div className="lg:col-span-7 order-1 lg:order-2">
             {submitted ? (
               <SuccessState onReset={() => setSubmitted(false)} />
             ) : (
               <form
                 onSubmit={handleSubmit(onSubmit)}
                 noValidate
-                className="card-dark rounded-2xl p-6 sm:p-8"
+                className="card-dark rounded-xl p-5 sm:p-8"
               >
                 <Stepper step={step} />
 
@@ -282,7 +244,6 @@ export default function Contact() {
                     >
                       <StepHeader
                         title="A few quick questions"
-                        subtitle="So I can tailor the consultation to what you want."
                       />
 
                       <Field
@@ -324,23 +285,6 @@ export default function Contact() {
                         </select>
                       </Field>
 
-                      {/* Julian works exclusively in black & grey — the old
-                          color selector is replaced by this notice; the API
-                          stamps "Black and Grey" on every lead. */}
-                      <div className="flex items-start gap-3 rounded-lg border border-brand-gold/25 bg-brand-ink/40 px-4 py-3">
-                        <Sparkles
-                          size={16}
-                          className="mt-0.5 shrink-0 text-brand-gold"
-                        />
-                        <p className="text-xs sm:text-sm leading-relaxed text-white/70">
-                          <span className="text-white font-medium">
-                            Black &amp; Grey only
-                          </span>{" "}
-                          — Julian specializes exclusively in black and grey
-                          work. Every piece is designed in monochrome.
-                        </p>
-                      </div>
-
                       <Field
                         label="What kind of appointment do you want?"
                         icon={<CalendarCheck size={14} />}
@@ -376,10 +320,7 @@ export default function Contact() {
                     >
                       <StepHeader
                         title="Tattoo details"
-                        subtitle="The more details you share, the better the sketch."
                       />
-
-                      <ReferenceImagesField refs={refs} />
 
                       <Field
                         label="Design description"
@@ -400,6 +341,10 @@ export default function Contact() {
                           })}
                         />
                       </Field>
+
+                      <div className="rounded-xl border border-brand-gold/20 bg-brand-ink/30 p-4 sm:p-5">
+                        <ReferenceImagesField refs={refs} />
+                      </div>
 
                       <Field
                         label="Budget range"
@@ -431,7 +376,6 @@ export default function Contact() {
                     >
                       <StepHeader
                         title="Your contact info"
-                        subtitle="So I can confirm your booking and reach out."
                       />
 
                       <Field
@@ -524,7 +468,7 @@ export default function Contact() {
 
                       <WizardNav
                         onPrev={prevStep}
-                        submitting={isSubmitting}
+                        submitting={isSubmitting || refs.isUploading}
                         submitLabel="Request Now"
                         isSubmit
                       />
@@ -617,7 +561,7 @@ export default function Contact() {
                 </div>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -675,15 +619,12 @@ function Stepper({ step }: { step: 1 | 2 | 3 }) {
 
 function StepHeader({
   title,
-  subtitle,
 }: {
   title: string;
-  subtitle: string;
 }) {
   return (
     <div className="mb-2">
       <h2 className="font-display text-xl sm:text-2xl text-white">{title}</h2>
-      <p className="text-sm text-white/55 mt-1">{subtitle}</p>
     </div>
   );
 }
@@ -758,18 +699,21 @@ function ReferenceImagesField({
         <span className="text-brand-gold-light">
           <Camera size={14} />
         </span>
-        Reference images
+        <span id="reference-label">Reference photos</span>
         <span className="ml-auto text-[11px] text-white/40">Optional</span>
       </div>
 
+      <p id="reference-help" className="mb-4 text-xs leading-relaxed text-white/60">Share a design, mood or placement idea. You can also send your request without photos.</p>
       <label className="relative block">
         <input
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
+          aria-labelledby="reference-label"
+          aria-describedby="reference-help reference-status"
           multiple
-          disabled={full}
+          disabled={full || refs.isUploading}
           onChange={(e) => {
-            pick(e.target.files);
+            void pick(e.target.files);
             e.currentTarget.value = "";
           }}
           className="block w-full cursor-pointer rounded-lg border border-brand-gold/22 bg-brand-deep/70 px-3 py-2.5 text-sm text-white/65 file:mr-4 file:rounded-md file:border file:border-brand-gold/30 file:bg-brand-gold/15 file:px-3.5 file:py-2 file:text-[11px] file:font-semibold file:uppercase file:tracking-widest file:text-brand-gold-light hover:file:bg-brand-gold/25 disabled:cursor-not-allowed disabled:opacity-50"
@@ -777,12 +721,13 @@ function ReferenceImagesField({
       </label>
 
       {images.length > 0 && (
-        <ul className="mt-2 space-y-1.5">
+        <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3" aria-live="polite">
           {images.map((img) => (
             <li
               key={img.id}
-              className="flex items-center gap-2 rounded-md border border-brand-gold/15 bg-brand-deep/50 px-2.5 py-1.5 text-[11px]"
+              className="relative min-w-0 overflow-hidden rounded-lg border border-brand-gold/20 bg-brand-deep/50 p-2 text-[11px]"
             >
+              {img.preview ? <img src={img.preview} alt={`Tattoo reference: ${img.name}`} className="mb-2 aspect-square w-full rounded object-cover" /> : <div className="mb-2 flex aspect-square items-center justify-center bg-white/5"><Camera size={24} aria-hidden="true" /></div>}
               <span
                 className={
                   img.status === "error"
@@ -795,14 +740,15 @@ function ReferenceImagesField({
                 {img.status === "uploading"
                   ? "Uploading…"
                   : img.status === "error"
-                    ? "Failed"
+                    ? "Upload failed"
                     : "Attached"}
               </span>
-              <span className="truncate text-white/70">{img.name}</span>
+              <span className="mt-1 block truncate text-white/70">{img.name}</span>
               <button
                 type="button"
                 onClick={() => remove(img.id)}
-                className="ml-auto shrink-0 text-white/40 hover:text-white"
+                disabled={refs.isUploading}
+                className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-black/80 text-white disabled:opacity-40"
                 aria-label={`Remove ${img.name}`}
               >
                 ✕
@@ -815,8 +761,9 @@ function ReferenceImagesField({
       <p className="mt-1.5 text-[11px] text-white/40">
         {full
           ? `Maximum ${MAX_REFS} images.`
-          : `JPG, PNG or HEIC up to 15MB each. Up to ${MAX_REFS} images.`}
+          : `Up to ${MAX_REFS} JPG, PNG or WebP photos, 10 MB each.`}
       </p>
+      <p id="reference-status" role={refs.error || refs.hasErrors ? "alert" : "status"} className="mt-2 text-xs text-brand-gold-light">{refs.error || (refs.hasErrors ? "A photo could not upload. Remove it or choose it again before sending." : refs.isUploading ? "Preparing and uploading your photos…" : images.length ? `${images.length} photo${images.length === 1 ? "" : "s"} ready to send.` : "Photos are optional.")}</p>
     </div>
   );
 }
