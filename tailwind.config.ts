@@ -32,8 +32,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        // Fraunces for display (editorial serif, like Ezequiel). Instrument
-        // Sans for body. Cinzel is kept as a fallback for legacy references.
+        // Bodoni Moda for display; Manrope for readable body text.
         display: ["var(--font-display)", "Georgia", "serif"],
         body: ["var(--font-body)", "system-ui", "sans-serif"],
       },

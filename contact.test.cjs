@@ -1,0 +1,28 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const ts = require("typescript");
+const code = ts.transpileModule(fs.readFileSync("app/api/contact/route.ts", "utf8"), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText;
+let captured;
+let webhookOk = true;
+const context = { exports: {}, URL, process: { env: { GHL_WEBHOOK_URL: "https://example.test/webhook" } }, console: { error() {}, warn() {} }, require: name => { assert.equal(name, "next/server"); return { NextResponse: { json: (body, options) => ({ body, status: options?.status || 200 }) } }; }, fetch: async (_url, options) => { captured = JSON.parse(options.body); return { ok: webhookOk, status: 502, text: async () => "test failure" }; } };
+vm.runInNewContext(code, context);
+const valid = { fullName: "Test Customer", email: "test@example.com", phone: "+12025550123", description: 'A portrait <script>alert("test")</script>', firstTattoo: "no", bodyArea: "Forearm", appointmentType: "consultation" };
+const submit = body => context.exports.POST({ json: async () => body });
+(async () => {
+  assert.equal((await submit(valid)).status, 200);
+  assert.equal(captured.referenceImageCount, "0");
+  assert.equal(captured.customFields.service_sms_consent, "no");
+  assert.ok(!captured.summaryHtml.includes("<script>"));
+  const photo = "https://example.public.blob.vercel-storage.com/julian-references/test.jpg";
+  assert.equal((await submit({ ...valid, referenceImageUrls: [photo] })).status, 200);
+  assert.ok(captured.summaryHtml.includes('<img src="' + photo + '"'));
+  assert.equal(captured.referenceImageCount, "1");
+  assert.equal((await submit({ ...valid, referenceImageUrls: ["https://evil.example/photo.jpg"] })).status, 400);
+  assert.equal((await submit({ ...valid, referenceImageUrls: Array(4).fill(photo) })).status, 400);
+  webhookOk = false;
+  assert.equal((await submit(valid)).status, 502);
+  context.process.env.GHL_WEBHOOK_URL = "";
+  assert.equal((await submit(valid)).status, 503);
+  console.log("PASS: optional photos, inline image payload, escaped text, invalid photos, limit, delivery failure and missing webhook.");
+})().catch(error => { console.error(error); process.exitCode = 1; });

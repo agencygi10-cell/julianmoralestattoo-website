@@ -1,6 +1,5 @@
 import Link from "next/link";
-import { ARTIST } from "@/lib/site";
-import PortfolioGrid from "@/components/PortfolioGrid";
+import PortfolioCarousel from "@/components/PortfolioCarousel";
 
 /*
  * Shared home/about section blocks — editorial dress, tokens driven by
@@ -13,59 +12,38 @@ import PortfolioGrid from "@/components/PortfolioGrid";
 
 /* ── Portfolio grid (home teaser) ─────────────────────────────────── */
 
-// File numbers on disk: 01, 02, 03, 04, 05, 06, 08, 10..13, 15..18 (zero-padded).
-// Extensions vary (.webp / .jpg / .jpeg), so both halves travel together.
+// Two rows of selected work; the full collection lives on /portfolio.
 const HOME_PORTFOLIO = [
   "tattoo-01.webp",
-  "tattoo-02.webp",
-  "tattoo-03.webp",
-  "tattoo-04.jpg",
-  "tattoo-05.jpg",
-  "tattoo-06.jpeg",
-  "tattoo-08.jpeg",
   "tattoo-10.jpg",
-  "tattoo-11.jpg",
-  "tattoo-12.jpg",
-  "tattoo-13.jpg",
-  "tattoo-15.jpg",
-  "tattoo-16.jpg",
-  "tattoo-17.jpg",
   "tattoo-18.jpg",
+  "tattoo-23.jpg",
+  "tattoo-02.webp",
+  "tattoo-11.jpg",
 ].map((f) => `/portfolio/${f}`);
 
 export function PortfolioSection() {
   return (
-    <section className="px-5 py-20 sm:px-8 sm:py-24">
+    <section className="px-5 py-12 sm:px-8 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <div className="flex items-end justify-between gap-6">
+        <div>
           <h2 className="font-display text-3xl font-light sm:text-4xl">
             Selected work
           </h2>
+        </div>
+
+        <PortfolioCarousel images={HOME_PORTFOLIO} className="mt-7 sm:mt-10" mobileVisibleCount={4} />
+
+        <div className="mt-10 text-center">
           <Link
             href="/portfolio"
-            className="text-xs uppercase tracking-[0.22em] opacity-70 transition hover:opacity-100"
-            style={{ color: "var(--accent)" }}
+            className="inline-block rounded-full px-8 py-3.5 text-sm font-semibold uppercase tracking-[0.14em] transition hover:brightness-110"
+            style={{ backgroundColor: "var(--accent)", color: "#1a1816" }}
           >
-            See full portfolio →
+            View full portfolio →
           </Link>
         </div>
 
-        <div className="mt-10">
-          <PortfolioGrid images={HOME_PORTFOLIO} />
-        </div>
-
-        <p className="mt-6 text-sm" style={{ color: "var(--muted)" }}>
-          Recent pieces live on{" "}
-          <a
-            href={ARTIST.social.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ color: "var(--accent)" }}
-            className="transition hover:brightness-110"
-          >
-            Instagram ↗
-          </a>
-        </p>
       </div>
     </section>
   );

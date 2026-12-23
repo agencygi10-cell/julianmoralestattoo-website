@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 
 export const runtime = "nodejs";
+const escapeHtml = (value: string) => value.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 type Body = {
   // Step 1 — Qualifier
@@ -81,6 +82,7 @@ export async function POST(req: Request) {
   // A2P rule: SMS consent is OPTIONAL — a lead without consent is still a
   // valid lead, and requiring consent to submit is a carrier rejection.
   const webhookUrl = process.env.GHL_WEBHOOK_URL;
+  if (!webhookUrl) return NextResponse.json({ error: "Booking is temporarily unavailable. Please contact us by email or Instagram." }, { status: 503 });
   const nowIso = new Date().toISOString();
   const firstName = fullName.trim().split(/\s+/)[0];
   const lastName = fullName.trim().split(/\s+/).slice(1).join(" ");
@@ -95,8 +97,17 @@ export async function POST(req: Request) {
   // Only keep well-formed http(s) links — this text is pasted into an email
   // and a GHL note, so nothing unvalidated should reach either.
   const referenceImages = (Array.isArray(referenceImageUrls) ? referenceImageUrls : [])
-    .filter((u): u is string => typeof u === "string" && /^https?:\/\//.test(u))
-    .slice(0, 6);
+    .filter((u): u is string => {
+      if (typeof u !== "string") return false;
+      try {
+        const url = new URL(u);
+        return url.protocol === "https:" && url.hostname.endsWith(".public.blob.vercel-storage.com") && url.pathname.startsWith("/julian-references/");
+      } catch { return false; }
+    })
+    .slice(0, 3);
+  if (referenceImageUrls !== undefined && (!Array.isArray(referenceImageUrls) || referenceImages.length !== referenceImageUrls.length)) {
+    return NextResponse.json({ error: "One or more reference photos are invalid. Please remove them and upload again." }, { status: 400 });
+  }
 
   const summaryLines = [
     `New tattoo request — julianmoralestattoo.com`,
@@ -124,11 +135,11 @@ export async function POST(req: Request) {
     ? `<br><br>${referenceImages
         .map(
           (u) =>
-            `<a href="${u}"><img src="${u}" alt="Reference image" style="max-width:220px;height:auto;margin:0 8px 8px 0;border-radius:6px"></a>`
+            `<a href="${escapeHtml(u)}"><img src="${escapeHtml(u)}" alt="Tattoo reference" width="560" style="display:block;width:100%;max-width:560px;height:auto;margin:16px 0;border-radius:8px"></a>`
         )
         .join("")}`
     : "";
-  const summaryHtml = summary.replace(/\n/g, "<br>") + imagesHtml;
+  const summaryHtml = escapeHtml(summary).replace(/\n/g, "<br>") + imagesHtml;
 
   // Segmentation tags for GHL (internal — never shown on the public site).
   const colorTag = color === "color" ? "color-tattoo" : "bw-tattoo";

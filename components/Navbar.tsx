@@ -1,4 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ARTIST } from "@/lib/site";
 
 /**
@@ -14,6 +18,13 @@ const items: { key: string; label: string; href: string }[] = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const mobileMenu = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    if (mobileMenu.current) mobileMenu.current.open = false;
+  }, [pathname]);
+
   return (
     <header
       className="relative z-20 border-b"
@@ -27,7 +38,7 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <div className="flex items-center gap-5">
+        <div className="flex items-center gap-2 sm:gap-5">
           {items.map((it) => (
             <Link
               key={it.key}
@@ -37,9 +48,23 @@ export default function Navbar() {
               {it.label}
             </Link>
           ))}
+          <details ref={mobileMenu} className="mobile-menu sm:hidden">
+            <summary aria-label="Open navigation menu" className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-1.5 rounded-full border border-white/20">
+              <span className="h-px w-5 bg-white" />
+              <span className="h-px w-5 bg-white" />
+              <span className="h-px w-5 bg-white" />
+            </summary>
+            <div className="mobile-menu__panel">
+              {items.map((it) => (
+                <Link key={it.key} href={it.href} className="block border-b border-white/10 px-2 py-3 text-sm uppercase tracking-[0.16em] last:border-0">
+                  {it.label}
+                </Link>
+              ))}
+            </div>
+          </details>
           <Link
             href="/contact"
-            className="rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] transition hover:brightness-125"
+            className="mobile-book flex min-h-11 items-center rounded-full border px-4 py-2 text-xs font-semibold uppercase tracking-[0.18em] transition hover:brightness-125"
             style={{
               borderColor: "var(--accent)",
               color: "var(--accent)",

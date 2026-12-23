@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ARTIST, FULL_ADDRESS, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/terms" },
   title: "Terms of Service — Julian Morales Tattoo",
   description:
     "Terms of Service for Julian Morales Tattoo — SMS messaging terms, services, deposits, and general terms.",
