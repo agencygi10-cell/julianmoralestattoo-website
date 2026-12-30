@@ -289,7 +289,7 @@ details.faq[open] > summary .faq-icon {
 
 .home-hero.hero-cinematic {
   min-height: clamp(520px, 52vw, 680px);
-  align-items: center;
+  align-items: flex-end;
   background: linear-gradient(to right, var(--bg) 0%, var(--bg) 52%, #29241e 100%);
 }
 .home-hero .hero-cinematic__media img {
@@ -306,6 +306,7 @@ details.faq[open] > summary .faq-icon {
 @media (min-width: 768px) {
   .home-hero.hero-cinematic {
     min-height: clamp(520px, 52vw, 680px);
+    align-items: center;
   }
   .home-hero .hero-cinematic__media {
     inset: 0 0 0 auto;
