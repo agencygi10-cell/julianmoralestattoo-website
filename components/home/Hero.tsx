@@ -22,12 +22,19 @@ export default function HomeHero() {
 
       <div className="relative mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 sm:py-24">
         <div className="max-w-xl">
+          <p className="rise rise-1 eyebrow">{ARTIST.location} · By appointment</p>
           <h1
             id="hero-heading"
-            className="rise rise-2 font-display text-5xl font-light leading-[1.02] sm:text-6xl lg:text-7xl"
+            className="rise rise-2 mt-4 font-display text-5xl font-light leading-[1.02] sm:text-6xl lg:text-7xl"
           >
             {ARTIST.name}
           </h1>
+          <p
+            className="rise rise-3 mt-4 font-display text-xl italic leading-snug sm:text-2xl"
+            style={{ color: "var(--accent)" }}
+          >
+            Black &amp; gray realism, drawn for the long view.
+          </p>
           <div className="rise rise-4 mt-6 flex flex-wrap items-center gap-4">
             <Link
               href="/contact"
@@ -42,3 +49,4 @@ export default function HomeHero() {
     </section>
   );
 }
+
