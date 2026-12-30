@@ -51,24 +51,6 @@ export default function AboutPage() {
                 My studio is private and by appointment. We plan the size, placement and direction together so the piece feels personal and fits naturally on the body. English and Spanish are both welcome.
               </p>
 
-              <div className="ledger ledger--stacked mt-10">
-                <div className="ledger-cell">
-                  <p className="ledger-value">{ARTIST.stats.yearsExperience}</p>
-                  <p className="ledger-label">Years tattooing</p>
-                </div>
-                <div className="ledger-cell">
-                  <p className="ledger-value">{ARTIST.stats.healedPieces}</p>
-                  <p className="ledger-label">Healed pieces</p>
-                </div>
-                <div className="ledger-cell">
-                  <p className="ledger-value">B&amp;G</p>
-                  <p className="ledger-label">Specialty</p>
-                </div>
-                <div className="ledger-cell">
-                  <p className="ledger-value">EN · ES</p>
-                  <p className="ledger-label">Languages</p>
-                </div>
-              </div>
             </div>
 
             <div className="rise rise-3 still-frame lg:col-span-5">
@@ -112,3 +94,4 @@ export default function AboutPage() {
     </main>
   );
 }
+
