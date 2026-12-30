@@ -33,7 +33,7 @@ export default function HomeHero() {
             className="rise rise-3 mt-4 font-display text-xl italic leading-snug sm:text-2xl"
             style={{ color: "var(--accent)" }}
           >
-            Black &amp; gray realism, drawn for the long view.
+            Black &amp; gray realism.
           </p>
           <div className="rise rise-4 mt-6 flex flex-wrap items-center gap-4">
             <Link
