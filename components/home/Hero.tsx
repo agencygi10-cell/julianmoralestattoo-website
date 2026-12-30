@@ -10,7 +10,7 @@ export default function HomeHero() {
     >
       <div className="hero-cinematic__media">
         <Image
-          src="/about/julian-portrait.webp"
+          src="/about/julian-home-2026.webp"
           alt={`${ARTIST.name}, tattoo artist in ${ARTIST.location}`}
           fill
           priority

@@ -1,7 +1,7 @@
 import HomeHero from "@/components/home/Hero";
 import ProofStrip from "@/components/home/ProofStrip";
 import type { Metadata } from "next";
-export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", title: "Julian Morales — Black & Gray Tattoo Artist in San Jose", description: "Custom black and gray realism, portrait and memorial tattoos in San Jose, California. Book a consultation with Julian Morales.", images: ["/about/julian-portrait.webp"] } };
+export const metadata: Metadata = { alternates: { canonical: "/" }, openGraph: { url: "/", title: "Julian Morales — Black & Gray Tattoo Artist in San Jose", description: "Custom black and gray realism, portrait and memorial tattoos in San Jose, California. Book a consultation with Julian Morales.", images: ["/about/julian-portrait-2026.webp"] } };
 import StudioLocation from "@/components/StudioLocation";
 import {
   PortfolioSection,

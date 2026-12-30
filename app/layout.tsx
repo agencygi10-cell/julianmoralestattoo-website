@@ -28,9 +28,9 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     siteName: "Julian Morales Tattoo",
-    images: [{ url: "/about/julian-portrait.webp", alt: "Julian Morales, tattoo artist in San Jose" }],
+    images: [{ url: "/about/julian-portrait-2026.webp", alt: "Julian Morales, tattoo artist in San Jose" }],
   },
-  twitter: { card: "summary_large_image", images: ["/about/julian-portrait.webp"] },
+  twitter: { card: "summary_large_image", images: ["/about/julian-portrait-2026.webp"] },
   icons: { icon: "/favicon.svg" },
 };
 
@@ -55,7 +55,7 @@ export default function RootLayout({
           name: "Julian Morales",
           url: SITE_URL,
           description: "Custom black and gray realism tattoos in San Jose, California. Portraits, religious imagery and memorial pieces. By appointment only.",
-          image: `${SITE_URL}/about/julian-portrait.webp`,
+          image: `${SITE_URL}/about/julian-portrait-2026.webp`,
           telephone: ARTIST.phoneRaw,
           email: ARTIST.email,
           address: { "@type": "PostalAddress", streetAddress: ARTIST.studio.street, addressLocality: ARTIST.studio.city, addressRegion: ARTIST.studio.state, postalCode: ARTIST.studio.zip, addressCountry: "US" },

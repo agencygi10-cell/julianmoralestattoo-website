@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     title: "About Julian Morales | Tattoo Artist in San Jose",
     description:
       "Meet Julian Morales, a black and gray realism tattoo artist in San Jose, CA. Explore custom portraits, religious tattoos and memorial work.",
-    images: ["/about/julian-portrait.webp"],
+    images: ["/about/julian-portrait-2026.webp"],
   },
   alternates: { canonical: "/about" },
   title: "About Julian Morales | Tattoo Artist in San Jose",
@@ -73,10 +73,10 @@ export default function AboutPage() {
 
             <div className="rise rise-3 still-frame lg:col-span-5">
               <Image
-                src="/about/julian-portrait.webp"
+                src="/about/julian-portrait-2026.webp"
                 alt="Julian Morales, black and gray realism tattoo artist"
-                width={1600}
-                height={2000}
+                width={1080}
+                height={1616}
                 sizes="(min-width: 1024px) 40vw, 100vw"
                 priority
                 className="block h-auto w-full"
@@ -112,4 +112,3 @@ export default function AboutPage() {
     </main>
   );
 }
-

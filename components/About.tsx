@@ -43,7 +43,7 @@ export default function About() {
               >
                 <div className="relative overflow-hidden rounded-2xl bg-brand-ink">
                   <Image
-                    src="/about/julian-portrait.webp"
+                    src="/about/julian-portrait-2026.webp"
                     alt="Julian Morales — Black & Gray Realism Tattoo Artist"
                     width={1600}
                     height={2034}

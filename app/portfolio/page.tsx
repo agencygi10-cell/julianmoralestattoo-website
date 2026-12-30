@@ -4,7 +4,7 @@ import Link from "next/link";
 import PortfolioCarousel from "@/components/PortfolioCarousel";
 
 export const metadata: Metadata = {
-  openGraph: {"url":"/portfolio","title":"Black & Gray Tattoo Portfolio | Julian Morales, San Jose","description":"Explore black and gray realism tattoos by Julian Morales in San Jose: portraits, religious imagery, memorial tattoos and custom compositions.","images":["/about/julian-portrait.webp"]},
+  openGraph: {"url":"/portfolio","title":"Black & Gray Tattoo Portfolio | Julian Morales, San Jose","description":"Explore black and gray realism tattoos by Julian Morales in San Jose: portraits, religious imagery, memorial tattoos and custom compositions.","images":["/about/julian-portrait-2026.webp"]},
   alternates: { canonical: "/portfolio" },
   title: "Black & Gray Tattoo Portfolio | Julian Morales, San Jose",
   description: "Explore black and gray realism tattoos by Julian Morales in San Jose: portraits, religious imagery, memorial tattoos and custom compositions.",
