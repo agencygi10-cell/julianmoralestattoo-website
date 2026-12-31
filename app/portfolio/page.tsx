@@ -53,6 +53,16 @@ export default function PortfolioPage() {
             sizes="100vw"
             className="object-cover"
           />
+          <video
+            src="/videos/julian-portfolio-design.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+            className="portfolio-hero__video"
+          />
         </div>
         <div className="hero-cinematic__scrim" aria-hidden="true" />
         <div className="mx-auto w-full max-w-6xl px-5 pb-11 pt-28 sm:px-8 sm:pb-14 lg:pb-16">
@@ -65,21 +75,6 @@ export default function PortfolioPage() {
 
       <section className="px-5 py-12 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl">
-          <video
-            src="/videos/julian-portfolio-design.mp4"
-            autoPlay
-            loop
-            muted
-            playsInline
-            controls
-            preload="metadata"
-            poster="/videos/julian-portfolio-design.jpg"
-            aria-label="Julian Morales sketching a tattoo design"
-            width={1280}
-            height={720}
-            className="mb-10 block aspect-video w-full border object-cover sm:mb-14"
-            style={{ borderColor: "var(--hairline)", backgroundColor: "var(--bg)" }}
-          />
           <PortfolioCarousel images={PORTFOLIO} />
         </div>
       </section>
