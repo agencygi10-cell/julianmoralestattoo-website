@@ -17,6 +17,16 @@ export default function HomeHero() {
           sizes="(min-width: 768px) 50vw, 100vw"
           className="object-cover"
         />
+        <video
+          src="/videos/julian-home-design.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+          className="home-hero__video"
+        />
       </div>
       <div className="hero-cinematic__scrim" aria-hidden />
 

@@ -65,6 +65,21 @@ export default function PortfolioPage() {
 
       <section className="px-5 py-12 sm:px-8 sm:py-24">
         <div className="mx-auto max-w-6xl">
+          <video
+            src="/videos/julian-portfolio-design.mp4"
+            autoPlay
+            loop
+            muted
+            playsInline
+            controls
+            preload="metadata"
+            poster="/videos/julian-portfolio-design.jpg"
+            aria-label="Julian Morales sketching a tattoo design"
+            width={1280}
+            height={720}
+            className="mb-10 block aspect-video w-full border object-cover sm:mb-14"
+            style={{ borderColor: "var(--hairline)", backgroundColor: "var(--bg)" }}
+          />
           <PortfolioCarousel images={PORTFOLIO} />
         </div>
       </section>
